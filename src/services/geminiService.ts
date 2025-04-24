@@ -1,4 +1,3 @@
-
 import { toast } from "sonner";
 import { Word, WritingAssessment } from "../utils/types";
 
@@ -89,7 +88,8 @@ export class GeminiService {
       return null;
     }
 
-    if (!text.trim()) {
+    const trimmedText = text.trim();
+    if (!trimmedText) {
       toast.error("Please enter some text to assess");
       return null;
     }
@@ -113,7 +113,7 @@ export class GeminiService {
                 "suggestions": ["suggestion1", "suggestion2", "suggestion3"]
               }
               
-              Text to evaluate: "${text}"
+              Text to evaluate: "${trimmedText}"
               
               Only respond with the JSON object, nothing else.`
             }]

@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -59,7 +58,7 @@ const WritingAssessor = () => {
               </div>
               <Progress 
                 value={assessment.score} 
-                className={`h-2 score-meter ${getScoreColor(assessment.score)}`}
+                className={getScoreColor(assessment.score)}
               />
             </div>
             

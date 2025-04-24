@@ -1,14 +1,14 @@
-
 import { useState, useEffect } from 'react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Header from '@/components/Header';
 import VocabGenerator from '@/components/VocabGenerator';
 import WritingAssessor from '@/components/WritingAssessor';
+import ProjectPresentation from '@/components/ProjectPresentation';
 import { geminiService } from '@/services/geminiService';
 import { toast } from 'sonner';
 
 const Index = () => {
-  const [activeTab, setActiveTab] = useState("vocab");
+  const [activeTab, setActiveTab] = useState("overview");
 
   useEffect(() => {
     // Check if API key exists on load
@@ -26,15 +26,20 @@ const Index = () => {
       
       <main className="flex-1 container mx-auto px-4 py-8">
         <Tabs
-          defaultValue="vocab"
+          defaultValue="overview"
           value={activeTab}
           onValueChange={setActiveTab}
           className="max-w-4xl mx-auto"
         >
-          <TabsList className="grid w-full grid-cols-2 mb-8">
-            <TabsTrigger value="vocab">Vocabulary Enhancer</TabsTrigger>
-            <TabsTrigger value="writing">Writing Assessment</TabsTrigger>
+          <TabsList className="grid w-full grid-cols-3 mb-8">
+            <TabsTrigger value="overview">Overview</TabsTrigger>
+            <TabsTrigger value="vocab">Vocabulary</TabsTrigger>
+            <TabsTrigger value="writing">Writing</TabsTrigger>
           </TabsList>
+          
+          <TabsContent value="overview">
+            <ProjectPresentation />
+          </TabsContent>
           
           <TabsContent value="vocab">
             <VocabGenerator />
