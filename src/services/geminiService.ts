@@ -2,7 +2,7 @@
 import { toast } from "sonner";
 import { Word, WritingAssessment } from "../utils/types";
 
-const DEFAULT_API_KEY = "AIzaSyBNSynAFWA5zQq7UuFbgYatg5fTdEZY8-0"; // User will need to provide this
+const DEFAULT_API_KEY = ""; // User will need to provide this
 
 export class GeminiService {
   private apiKey: string;
