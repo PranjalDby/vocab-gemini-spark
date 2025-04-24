@@ -59,8 +59,7 @@ const WritingAssessor = () => {
               </div>
               <Progress 
                 value={assessment.score} 
-                className="h-2" 
-                indicatorClassName={`score-meter ${getScoreColor(assessment.score)}`}
+                className={`h-2 score-meter ${getScoreColor(assessment.score)}`}
               />
             </div>
             

@@ -2,7 +2,7 @@
 import { toast } from "sonner";
 import { Word, WritingAssessment } from "../utils/types";
 
-const DEFAULT_API_KEY = ""; // User will need to provide this
+const DEFAULT_API_KEY = "AIzaSyBNSynAFWA5zQq7UuFbgYatg5fTdEZY8-0"; // User will need to provide this
 
 export class GeminiService {
   private apiKey: string;
@@ -31,7 +31,7 @@ export class GeminiService {
     }
 
     try {
-      const response = await fetch(`https://generativelanguage.googleapis.com/v1/models/gemini-pro:generateContent?key=${this.apiKey}`, {
+      const response = await fetch(`https://generativelanguage.googleapis.com/v1/models/gemini-2.0-flash:generateContent?key=${this.apiKey}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -66,10 +66,10 @@ export class GeminiService {
         throw new Error(data.error?.message || "Failed to generate word");
       }
 
-      const text = data.candidates[0].content.parts[0].text;
+      const responseText = data.candidates[0].content.parts[0].text;
       
       // Extract JSON from the response
-      const jsonMatch = text.match(/(\{[\s\S]*\})/);
+      const jsonMatch = responseText.match(/(\{[\s\S]*\})/);
       if (!jsonMatch) {
         throw new Error("Could not parse response");
       }
@@ -95,7 +95,7 @@ export class GeminiService {
     }
 
     try {
-      const response = await fetch(`https://generativelanguage.googleapis.com/v1/models/gemini-pro:generateContent?key=${this.apiKey}`, {
+      const response = await fetch(`https://generativelanguage.googleapis.com/v1/models/gemini-2.0-flash:generateContent?key=${this.apiKey}`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -134,10 +134,10 @@ export class GeminiService {
         throw new Error(data.error?.message || "Failed to assess writing");
       }
 
-      const text = data.candidates[0].content.parts[0].text;
+      const responseText = data.candidates[0].content.parts[0].text;
       
       // Extract JSON from the response
-      const jsonMatch = text.match(/(\{[\s\S]*\})/);
+      const jsonMatch = responseText.match(/(\{[\s\S]*\})/);
       if (!jsonMatch) {
         throw new Error("Could not parse response");
       }
