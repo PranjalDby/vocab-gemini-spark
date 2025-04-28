@@ -1,18 +1,9 @@
-# Welcome to your Lovable project
+# Welcome to my project
 
-## Project info
-
-**URL**: https://lovable.dev/projects/ae004b3e-a3a3-44a2-90dd-90bbec7b876c
 
 ## How can I edit this code?
 
 There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/ae004b3e-a3a3-44a2-90dd-90bbec7b876c) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
 
 **Use your preferred IDE**
 
@@ -62,12 +53,4 @@ This project is built with:
 
 ## How can I deploy this project?
 
-Simply open [Lovable](https://lovable.dev/projects/ae004b3e-a3a3-44a2-90dd-90bbec7b876c) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+Simply open [render](https://render.com/) and create new service and select cloned version of this repository
